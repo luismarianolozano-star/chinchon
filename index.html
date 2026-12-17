@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Chinchón P2P</title>
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/lobby.css" />
+  <link rel="stylesheet" href="./css/chinchon.css" />
+  <script src="./js/peerjs.min.js"></script>
+</head>
+<body>
+  <nav class="barra-portal">
+    <a id="btn-volver-portal" href="https://luismarianolozano-star.github.io/portaljuegos/" class="link-portal">
+      ⬅️ Volver a Sala de Juegos
+    </a>
+  </nav>
+
+  <main class="app">
+    <!-- PANTALLA 1: INICIO -->
+    <section id="pantalla-inicio" class="tarjeta">
+      <header class="encabezado">
+        <h1>🃏 Chinchón</h1>
+        <span class="badge">2 a 6 Jugadores • A 100 Puntos</span>
+      </header>
+
+      <div class="campo">
+        <label for="input-nombre">Tu nombre</label>
+        <input id="input-nombre" type="text" placeholder="Ej: Luis" maxlength="14" autocomplete="off" />
+      </div>
+
+      <!-- Selfie / Avatar -->
+      <div class="campo">
+        <label>Tu foto o personaje</label>
+        <div class="selector-avatar">
+          <div id="preview-avatar" class="avatar-circulo grande">🤠</div>
+          <div class="avatar-controles">
+            <label for="input-foto" class="btn-camara">📸 Sacar Selfie / Foto</label>
+            <input id="input-foto" type="file" accept="image/*" capture="user" class="oculto" />
+            <div id="lista-presets" class="presets-fila"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="menu-principal" class="grupo-botones">
+        <button id="btn-abrir-crear" class="btn primario">Crear Sala</button>
+        <button id="btn-abrir-unir" class="btn secundario">Unirse a Sala</button>
+      </div>
+
+      <div id="panel-crear" class="subpanel oculto">
+        <h3>Nueva Partida</h3>
+        <p style="font-size:0.85rem; color:#cbd5e1;">De 2 a 6 jugadores. Quien supera los 100 puntos queda eliminado.</p>
+        <div class="fila-acciones">
+          <button id="btn-volver-crear" class="btn fantasma">Volver</button>
+          <button id="btn-confirmar-crear" class="btn primario">Abrir Sala</button>
+        </div>
+      </div>
+
+      <div id="panel-unir" class="subpanel oculto">
+        <h3>Ingresar a una Sala</h3>
+        <div class="campo">
+          <label for="input-codigo">Código de 4 letras</label>
+          <input id="input-codigo" type="text" placeholder="Ej: A1B2" maxlength="4" style="text-transform: uppercase;" />
+        </div>
+        <div class="fila-acciones">
+          <button id="btn-volver-unir" class="btn fantasma">Volver</button>
+          <button id="btn-conectar" class="btn primario">Entrar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: LOBBY -->
+    <section id="pantalla-lobby" class="tarjeta oculto">
+      <div class="info-sala">
+        <div>
+          <span class="etiqueta">CÓDIGO DE SALA</span>
+          <strong id="lbl-codigo" class="codigo-grande">----</strong>
+        </div>
+        <div class="reglas-activas">
+          <span class="pill">7 Cartas</span>
+          <span class="pill">Corte ≤ 5 pts</span>
+        </div>
+      </div>
+
+      <div class="columna-equipo">
+        <h4 id="titulo-jugadores-lobby">Jugadores en sala (mínimo 2)</h4>
+        <ul id="lista-jugadores-lobby" class="lista-jugadores"></ul>
+      </div>
+
+      <button id="btn-empezar" class="btn primario oculto" disabled>Esperando jugadores...</button>
+    </section>
+
+    <!-- PANTALLA 3: MESA CHINCHÓN -->
+    <section id="pantalla-mesa" class="mesa-chinchon oculto">
+      <!-- Marcador de puntos -->
+      <header id="marcador-chinchon" class="marcador-grid"></header>
+
+      <!-- Barra de estado y voz -->
+      <div class="barra-estado-mesa">
+        <span id="lbl-turno-chin" class="turno-pill">Esperando...</span>
+        <button id="btn-voz" class="btn-voz-mini">🔊 Voz</button>
+      </div>
+
+      <div id="aviso-chin" class="aviso-banner">¡Arrancó la mano!</div>
+
+      <!-- Paño central: Mazo y Pozo de descarte -->
+      <div class="zona-pilas">
+        <div id="pila-mazo" class="pila-caja">
+          <div class="carta-dorso-mazo">
+            <span>MAZO</span>
+            <small id="lbl-quedan-mazo">25</small>
+          </div>
+          <span class="pila-label">Robar del Mazo</span>
+        </div>
+
+        <div id="pila-pozo" class="pila-caja">
+          <div id="contenedor-tope-pozo"></div>
+          <span class="pila-label">Robar del Pozo</span>
+        </div>
+      </div>
+
+      <!-- Info de puntos sueltos en mano -->
+      <div id="info-juegos-mano" class="info-juegos">Puntos sueltos: --</div>
+
+      <!-- Mano de 7 u 8 cartas (con scroll/flex cómodo) -->
+      <div id="mis-cartas-chin" class="mano-chinchon"></div>
+
+      <!-- Controles para acomodar carta seleccionada y descartar/cortar -->
+      <div id="controles-carta" class="controles-carta oculto">
+        <div class="fila-mover">
+          <button id="btn-mover-izq" class="btn-mover">⬅️ Mover</button>
+          <button id="btn-mover-der" class="btn-mover">Mover ➡️</button>
+        </div>
+        <div class="fila-acciones">
+          <button id="btn-descartar" class="btn secundario">⬇️ Descartar</button>
+          <button id="btn-cortar" class="btn primario oculto">✂️ ¡Cortar!</button>
+        </div>
+      </div>
+
+      <!-- Modal Victoria -->
+      <div id="modal-victoria" class="modal-victoria oculto">
+        <div class="modal-contenido">
+          <span style="font-size:4rem;">🏆</span>
+          <h2 id="titulo-victoria">¡GANADOR!</h2>
+          <p id="detalle-victoria"></p>
+          <button id="btn-revancha" class="btn primario oculto">Jugar Revancha</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

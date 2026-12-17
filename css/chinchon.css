@@ -1,0 +1,260 @@
+.mesa-chinchon {
+  position: relative;
+  background: radial-gradient(circle at 50% 35%, #1e603d 0%, #092115 100%);
+  border: 3px solid #452c17;
+  border-radius: 22px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+}
+
+.marcador-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(85px, 1fr));
+  gap: 6px;
+  background: rgba(5, 18, 12, 0.85);
+  padding: 8px;
+  border-radius: 14px;
+}
+
+.tarjeta-puntaje {
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 5px;
+  text-align: center;
+}
+
+.tarjeta-puntaje.activo {
+  border-color: #facc15;
+}
+
+.tarjeta-puntaje.eliminado {
+  opacity: 0.4;
+  text-decoration: line-through;
+}
+
+.tarjeta-puntaje .nombre {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tarjeta-puntaje .pts {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #facc15;
+}
+
+.barra-estado-mesa {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 6px 10px;
+  border-radius: 10px;
+}
+
+.turno-pill {
+  background: #15803d;
+  color: #fff;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.btn-voz-mini {
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: #fff;
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.aviso-banner {
+  background: #fef08a;
+  color: #0f172a;
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* ZONA DE MAZO Y POZO */
+.zona-pilas {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  padding: 12px;
+  background: rgba(6, 24, 15, 0.6);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.pila-caja {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.pila-caja.robable:hover {
+  transform: scale(1.06);
+}
+
+.pila-caja.robable .carta-dorso-mazo,
+.pila-caja.robable .naipe {
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.75);
+  border-color: #facc15;
+}
+
+.carta-dorso-mazo {
+  width: 74px;
+  height: 108px;
+  background: repeating-linear-gradient(45deg, #b91c1c, #b91c1c 8px, #991b1b 8px, #991b1b 16px);
+  border: 3px solid #fef3c7;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fef08a;
+  font-weight: 900;
+  font-size: 0.75rem;
+}
+
+.carta-dorso-mazo small {
+  font-size: 1.2rem;
+  margin-top: 4px;
+}
+
+.pila-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.info-juegos {
+  text-align: center;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 6px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #6ee7b7;
+}
+
+/* MANO DE 7 U 8 CARTAS EN ABANICO COMPACTO */
+.mano-chinchon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 4px 6px 4px;
+  min-height: 122px;
+}
+
+.mano-chinchon .naipe {
+  width: 68px;
+  height: 102px;
+  flex: 0 0 68px;
+  background: linear-gradient(170deg, #fffdf7 0%, #fef3c7 100%);
+  border-radius: 9px;
+  border: 2px solid #cbd5e1;
+  box-shadow: -3px 4px 10px rgba(0, 0, 0, 0.45);
+  padding: 3px;
+  margin-left: -22px; /* Superposición para que entren las 8 cartas en el celular */
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.mano-chinchon .naipe:first-child {
+  margin-left: 0;
+}
+
+.naipe-borde {
+  height: 100%;
+  border: 1.5px solid currentColor;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2px 4px;
+}
+
+.naipe-esquina { font-size: 1.15rem; font-weight: 900; line-height: 1; }
+.naipe-esquina.inf { text-align: right; transform: rotate(180deg); }
+.naipe-centro { display: flex; flex-direction: column; align-items: center; }
+.svg-palo { width: 22px; height: 22px; }
+.naipe-etiqueta { display: none; }
+
+.palo-espada { color: #1e3a8a; }
+.palo-basto  { color: #14532d; }
+.palo-oro    { color: #b45309; }
+.palo-copa   { color: #991b1b; }
+
+/* Carta que ya forma pierna o escalera (borde verde esmeralda) */
+.naipe.ligada {
+  border-bottom: 4px solid #22c55e;
+}
+
+/* Carta seleccionada para mover, descartar o cortar */
+.naipe.seleccionada {
+  transform: translateY(-16px) scale(1.06);
+  border: 3px solid #facc15 !important;
+  z-index: 10;
+  box-shadow: 0 10px 22px rgba(250, 204, 21, 0.6);
+}
+
+.controles-carta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fila-mover {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-mover {
+  flex: 1;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.modal-victoria {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 18, 12, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 30;
+}
+
+.modal-contenido {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 380px;
+  width: 100%;
+}
